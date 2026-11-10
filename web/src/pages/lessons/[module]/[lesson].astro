@@ -2,7 +2,7 @@
 import { render } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import { loadCourse, flattenLessons, readExercise, pyodideVersion } from "../../../lib/course";
-import { url, REPO_URL } from "../../../lib/paths";
+import { url } from "../../../lib/paths";
 
 export async function getStaticPaths() {
   const modules = await loadCourse();
@@ -67,8 +67,8 @@ const lessonJson = JSON.stringify(lessonData).replace(/</g, "\\u003c");
         lesson.localOnly ? (
           <div class="notice">
             <p>
-              <strong>This lesson needs your own computer.</strong> It uses features that browsers cannot provide. Clone
-              the <a href={REPO_URL}>repository</a> and follow the instructions in{" "}
+              <strong>This lesson needs your own computer.</strong> It uses features that browsers cannot provide. Run
+              it from the course files on your own computer and follow the instructions in{" "}
               <code>exercises/{lesson.id}/LESSON.md</code>.
             </p>
           </div>

@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { loadCourse, flattenLessons, coreLessons, loadReviewQuestions, pyodideVersion } from "../lib/course";
-import { REPO_URL, url } from "../lib/paths";
+import { url } from "../lib/paths";
 
 const modules = await loadCourse();
 const coreModules = modules.filter((m) => !m.optional);
@@ -27,9 +27,7 @@ const reviewIndex = JSON.stringify(loadReviewQuestions().map((q) => ({ id: q.id,
     <p class="cta">
       {first && <a id="start-link" class="button primary large" href={first.href}>Start with lesson 1</a>}
       <a class="button" href={url("fast-track/")}>I already code in another language</a>
-      <a class="button" href={url("placement/")}>Already know some Python? Take the placement test</a>
-      <a class="button" href={`${REPO_URL}#work-on-your-own-computer`}>Prefer your own computer?</a>
-    </p>
+      <a class="button" href={url("placement/")}>Already know some Python? Take the placement test</a>    </p>
     <p>
       <a id="review-link" class="button" href={url("review/")} hidden>Review</a>
     </p>
@@ -85,7 +83,7 @@ const reviewIndex = JSON.stringify(loadReviewQuestions().map((q) => ({ id: q.id,
         <h2>Optional tracks</h2>
         <p class="muted">
           Finished the basics (or at least Module 6)? These tracks apply Python to real jobs. They are never required.
-          Lessons marked "own computer" need the <a href={`${REPO_URL}#work-on-your-own-computer`}>local track</a>.
+          Lessons marked "own computer" need the local track: they must be run on your own computer, not in the browser.
         </p>
         {trackModules.map((mod) => (
           <div class="module track" data-track={mod.slug}>
